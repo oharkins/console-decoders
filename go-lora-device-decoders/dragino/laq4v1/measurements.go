@@ -1,0 +1,16 @@
+package laq4v1
+
+import (
+	decoders "github.com/oharkins/go-lora-device-decoders"
+)
+
+// Measurements returns required name/value/unit readings for a sensor pipeline.
+func (d *Data) Measurements() []decoders.Measurement {
+	var l decoders.MeasurementList
+	l.Add("battery_voltage", d.BatV, "V")
+	l.AddIntPtr("tvoc", d.TVOCPPB, "ppb")
+	l.AddIntPtr("co2", d.CO2PPM, "ppm")
+	l.AddPtr("temperature", d.TempCSHT, "C")
+	l.AddPtr("humidity", d.HumSHT, "%")
+	return l
+}
